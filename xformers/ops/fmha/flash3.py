@@ -572,7 +572,7 @@ def _check_different_value_headdim_ampere(d: Inputs, reasons: List[str]) -> None
         and d.query.shape[-1] != d.value.shape[-1]
     ):
         device_capability = torch.cuda.get_device_capability(d.device)
-        if device_capability < (9, 0):
+        if device_capability < (12, 0):
             reasons.append(
                 f"Q/K head-dim ({d.query.shape[-1]}) must be equal "
                 f"to V head-dim ({d.value.shape[-1]}) for Ampere GPUs"
@@ -600,7 +600,7 @@ class FwOp(AttentionFwOpBase):
     OPERATOR = get_operator("xformers_flash3", "flash_fwd")
     SUPPORTED_DEVICES: Set[str] = {"cuda"}
     CUDA_MINIMUM_COMPUTE_CAPABILITY = (8, 0)
-    CUDA_MAXIMUM_COMPUTE_CAPABILITY = (9, 0)
+    CUDA_MAXIMUM_COMPUTE_CAPABILITY = (12, 0)
     SUPPORTED_DTYPES: Set[torch.dtype] = {
         torch.half,
         torch.bfloat16,
